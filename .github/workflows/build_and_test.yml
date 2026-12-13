@@ -1,9 +1,8 @@
 
-name: Django CI Pipeline
+name: Python CI Pipeline
 
 on:
-    workflow_dispatch:
-
+  workflow_dispatch:
 
 jobs:
   build-and-test:
@@ -26,8 +25,8 @@ jobs:
       - name: Check Dependencies
         run: pip check
 
-      - name: Django System Check
-        run: python manage.py check
+      - name: Compile Python Files
+        run: python -m compileall .
 
-      - name: Run Django Tests
-        run: python manage.py test
+      - name: Run Unit Tests
+        run: python -m unittest discover -s . -p "test*.py"
