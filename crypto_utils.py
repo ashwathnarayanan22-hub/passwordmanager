@@ -1,4 +1,3 @@
-
 import base64
 import hashlib
 
@@ -31,7 +30,7 @@ def encrypt_data(data, master_password, salt):
 def decrypt_data(encrypted_data, master_password, salt):
 
     key = generate_key(master_password, salt)
-
+git show ff0246f
     fernet = Fernet(key)
 
     decrypted_data = fernet.decrypt(
