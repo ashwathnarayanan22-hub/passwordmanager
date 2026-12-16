@@ -32,10 +32,16 @@ jobs:
       - name: Run Unit Tests
         run: python -m unittest discover -s . -p "test*.py"
 
+
+name: Deploy Python App
+
+on:
+  workflow_dispatch:
+
 jobs:
   deploy:
-    
     runs-on: ubuntu-latest
+
     steps:
       - name: Deploy using SSH
         uses: appleboy/ssh-action@v1
@@ -48,4 +54,3 @@ jobs:
             cd /app
             git pull
             docker compose up -d --build
-
